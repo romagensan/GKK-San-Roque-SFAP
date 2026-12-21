@@ -129,16 +129,16 @@
     let currentRole = 'VIEWER';
     let currentPerms = ['view_dues_lookup', 'view_activities'];
 
-    async function callApi(action, payload = {}, pin = '') {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, payload, pin })
-      });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || 'Request failed');
-      return json.data;
-    }
+    async function loadActivities() {
+  const res = await fetch(`${API_URL}?action=getActivities`, {
+    method: 'GET',
+    redirect: 'follow'
+  });
+  const text = await res.text();
+  const json = JSON.parse(text);
+  if (!json.ok) throw new Error(json.error || 'Failed to load activities');
+  return json.data;
+}
 
     function applyRoleUI() {
       document.getElementById('roleBadge').textContent = `${currentRole} ${currentRole === 'VIEWER' ? '(Read-Only)' : ''}`;
