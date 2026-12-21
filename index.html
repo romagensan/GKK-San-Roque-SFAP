@@ -3,284 +3,494 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GKK San Roque — SFAP Connect</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#171717" />
+  <title>GKK San Roque • SFAP</title>
   <style>
-    :root { --bg:#111; --card:#1b1b1b; --text:#f5f5f5; --muted:#a3a3a3; --accent:#dc2626; --border:#2e2e2e; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:#0b0b0b; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
-    .brand { font-weight:700; letter-spacing:.4px; }
-    .badge { font-size:12px; padding:4px 10px; border-radius:999px; background:#262626; border:1px solid #3f3f3f; }
-    main { max-width:900px; margin:0 auto; padding:16px; display:grid; gap:16px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    h2 { margin:0 0 12px; font-size:16px; }
-    .row { display:flex; gap:8px; flex-wrap:wrap; }
-    input, select, button { padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#121212; color:var(--text); }
-    input { flex:1; min-width:180px; }
-    button { background:var(--accent); border:none; font-weight:600; cursor:pointer; }
-    button.secondary { background:#2a2a2a; border:1px solid #404040; }
-    .hidden { display:none; }
-    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
-    th, td { border-bottom:1px solid var(--border); padding:8px; text-align:left; }
-    .msg { font-size:13px; color:var(--muted); margin-top:8px; }
-    .err { color:#f87171; }
+    :root {
+      --bg: #111111;
+      --panel: #171717;
+      --panel-2: #1f1f1f;
+      --text: #f3f4f6;
+      --muted: #a3a3a3;
+      --border: #2e2e2e;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --ok: #22c55e;
+      --err: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #0b0b0b;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    h2, h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .err {
+      color: var(--err);
+      font-size: 14px;
+    }
+
+    .ok {
+      color: var(--ok);
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .row input, .row select {
+      flex: 1 1 220px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:hover { background: var(--accent-hover); }
+    button.secondary {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: #2a2a2a; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .activity-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th { background: var(--panel-2); }
+
+    .hidden { display: none; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #262626;
+      border: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">GKK SAN ROQUE • SFAP</div>
-    <div class="row" style="align-items:center;">
-      <span id="roleBadge" class="badge">VIEWER (Read-Only)</span>
-      <button id="openLoginBtn" class="secondary" type="button">Officer PIN</button>
+    <div class="brand">GKK San Roque • SFAP</div>
+    <div class="nav-actions">
+      <span id="officerBadge" class="badge">Viewer Mode</span>
+      <button id="openLoginBtn" class="secondary" type="button">Officer Login</button>
       <button id="logoutBtn" class="secondary hidden" type="button">Logout</button>
     </div>
   </header>
 
-  <main>
-    <!-- Officer PIN Modal/Box -->
-    <section id="loginBox" class="card hidden">
-      <h2>Officer Authentication</h2>
-      <div class="row">
-        <input id="pinInput" type="password" placeholder="Enter Officer PIN" />
-        <button id="loginSubmitBtn" type="button">Verify PIN</button>
-      </div>
-      <div id="loginMsg" class="msg"></div>
-    </section>
-
-    <!-- Public Dues Lookup -->
+  <main class="container">
+    <!-- Dues Lookup -->
     <section class="card">
       <h2>My Monthly Dues Lookup (Exact Member ID or Full Name)</h2>
-      <div class="row">
-        <input id="lookupInput" type="text" placeholder="e.g. MBR-001 or Juan Dela Cruz" />
-        <button id="lookupBtn" type="button">Check Dues</button>
+      <form id="duesForm" class="row">
+        <input id="duesQuery" type="text" placeholder="e.g. MBR-001 or Juan Dela Cruz" />
+        <button type="submit">Check Dues</button>
+      </form>
+      <div class="muted" style="margin-top:8px;">
+        Enter your Member ID or exact full name to view your dues.
       </div>
-      <div id="lookupResult" class="msg">Enter your Member ID or exact full name to view your dues.</div>
+      <div id="duesResult" style="margin-top:14px;"></div>
     </section>
 
-    <!-- Public Activities -->
+    <!-- Incoming Activities -->
     <section class="card">
       <h2>Incoming GKK &amp; Parish Activities</h2>
-      <div id="activitiesList" class="msg">Loading activities...</div>
+      <div id="activitiesList" class="muted">Loading activities...</div>
     </section>
 
-    <!-- Officer-Only Members Directory -->
-    <section id="directorySection" class="card hidden">
-      <h2>Members Directory (Officers Only)</h2>
-      <button id="refreshMembersBtn" class="secondary" type="button">Load Members</button>
-      <div id="membersTableWrap" class="msg"></div>
+    <!-- Officer Login Box -->
+    <section id="loginCard" class="card hidden">
+      <h3>Officer PIN Login</h3>
+      <form id="loginForm" class="row">
+        <input id="officerPinInput" type="password" placeholder="Enter Officer PIN" required />
+        <button type="submit">Login</button>
+        <button id="cancelLoginBtn" class="secondary" type="button">Cancel</button>
+      </form>
+      <div id="loginMsg" style="margin-top:8px;"></div>
     </section>
 
-    <!-- Officer Encoding Panel -->
+    <!-- Officer Panel -->
     <section id="officerPanel" class="card hidden">
-      <h2>Officer Encoding</h2>
+      <h3>Officer Workspace</h3>
+      <div class="row" style="margin-bottom:14px;">
+        <button id="loadMembersBtn" class="secondary" type="button">Load Members Directory</button>
+      </div>
+      <div id="membersTableWrap"></div>
 
-      <div id="panelMember" class="hidden" style="margin-bottom:14px;">
-        <h3>Add Member (Secretary)</h3>
-        <div class="row">
-          <input id="mId" placeholder="MBR-002" />
-          <input id="mName" placeholder="Full Name" />
-          <input id="mUnit" placeholder="Unit / Purok" />
-          <input id="mContact" placeholder="Contact #" />
-          <button id="saveMemberBtn" type="button">Save Member</button>
-        </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <form id="saveMemberForm" class="card" style="background:#141414;">
+          <h3>Add / Save Member</h3>
+          <input name="id" placeholder="Member ID (e.g. MBR-002)" required style="margin-bottom:8px;" />
+          <input name="name" placeholder="Full Name" required style="margin-bottom:8px;" />
+          <input name="unit" placeholder="GKK Unit / Zone" style="margin-bottom:8px;" />
+          <input name="contact" placeholder="Contact No." style="margin-bottom:8px;" />
+          <input name="status" placeholder="Status (Active)" value="Active" style="margin-bottom:8px;" />
+          <button type="submit">Save Member</button>
+          <div class="msg" style="margin-top:8px;"></div>
+        </form>
+
+        <form id="savePaymentForm" class="card" style="background:#141414;">
+          <h3>Record Payment</h3>
+          <input name="member_id" placeholder="Member ID" required style="margin-bottom:8px;" />
+          <input name="period" placeholder="Period (e.g. 2026-12)" required style="margin-bottom:8px;" />
+          <input name="amount" type="number" step="0.01" placeholder="Amount" required style="margin-bottom:8px;" />
+          <input name="ref_no" placeholder="Reference No." style="margin-bottom:8px;" />
+          <button type="submit">Save Payment</button>
+          <div class="msg" style="margin-top:8px;"></div>
+        </form>
       </div>
 
-      <div id="panelPayment" class="hidden" style="margin-bottom:14px;">
-        <h3>Record Monthly Dues Payment (Treasurer)</h3>
-        <div class="row">
-          <input id="pMemberId" placeholder="MBR-001" />
-          <input id="pPeriod" placeholder="2026-12" />
-          <input id="pAmount" type="number" placeholder="Amount" />
-          <input id="pRef" placeholder="OR / Ref #" />
-          <button id="savePaymentBtn" type="button">Save Payment</button>
+      <form id="saveActivityForm" class="card" style="background:#141414; margin-top:14px;">
+        <h3>Post / Save Activity</h3>
+        <div class="row" style="margin-bottom:8px;">
+          <input name="title" placeholder="Activity Title" required />
+          <input name="date" placeholder="Date (e.g. 2026-12-28)" required />
+          <input name="venue" placeholder="Venue" />
         </div>
-      </div>
-
-      <div id="panelActivity" class="hidden" style="margin-bottom:14px;">
-        <h3>Add / Approve Activity (President, VP, Secretary)</h3>
-        <div class="row">
-          <input id="aTitle" placeholder="Activity Title" />
-          <input id="aDate" type="date" />
-          <input id="aVenue" placeholder="Venue" />
-          <select id="aScope"><option value="GKK">GKK</option><option value="Parish">Parish</option></select>
-          <button id="saveActivityBtn" type="button">Save Activity</button>
+        <div class="row" style="margin-bottom:8px;">
+          <input name="scope" placeholder="Scope (GKK / Parish)" value="GKK" />
+          <input name="status" placeholder="Status (Scheduled)" value="Scheduled" />
         </div>
-      </div>
-
-      <div id="panelAudit" class="hidden">
-        <h3>Audit Verification (Auditor)</h3>
-        <div class="row">
-          <input id="auTarget" placeholder="TX-... or MBR-..." />
-          <select id="auStatus"><option value="Verified">Verified</option><option value="Discrepancy">Discrepancy</option></select>
-          <input id="auNote" placeholder="Audit note" />
-          <button id="saveAuditBtn" type="button">Save Audit Tag</button>
-        </div>
-      </div>
-
-      <div id="actionMsg" class="msg"></div>
+        <textarea name="notes" rows="2" placeholder="Notes..." style="margin-bottom:8px;"></textarea>
+        <button type="submit">Save Activity</button>
+        <div class="msg" style="margin-top:8px;"></div>
+      </form>
     </section>
   </main>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxj6Dmg8sQvWa-jio5waEk5WGWW0lcX7T9K-5rR8B-OYsUwjRl1pSIx26B8mnihqR7k/exec';
-    let currentPin = '';
-    let currentRole = 'VIEWER';
-    let currentPerms = ['view_dues_lookup', 'view_activities'];
 
-    async function loadActivities() {
-  const res = await fetch(`${API_URL}?action=getActivities`, {
-    method: 'GET',
-    redirect: 'follow'
-  });
-  const text = await res.text();
-  const json = JSON.parse(text);
-  if (!json.ok) throw new Error(json.error || 'Failed to load activities');
-  return json.data;
-}
+    let officerPin = '';
+    let officerRole = 'VIEWER';
 
-    function applyRoleUI() {
-      document.getElementById('roleBadge').textContent = `${currentRole} ${currentRole === 'VIEWER' ? '(Read-Only)' : ''}`;
-      const isOfficer = currentRole !== 'VIEWER';
-      document.getElementById('logoutBtn').classList.toggle('hidden', !isOfficer);
-      document.getElementById('openLoginBtn').classList.toggle('hidden', isOfficer);
-      document.getElementById('directorySection').classList.toggle('hidden', !currentPerms.includes('view_members_directory'));
-      document.getElementById('officerPanel').classList.toggle('hidden', !isOfficer);
-
-      document.getElementById('panelMember').classList.toggle('hidden', !currentPerms.includes('manage_member'));
-      document.getElementById('panelPayment').classList.toggle('hidden', !currentPerms.includes('record_payment'));
-      document.getElementById('panelActivity').classList.toggle('hidden', !(currentPerms.includes('manage_activity') || currentPerms.includes('approve_activity')));
-      document.getElementById('panelAudit').classList.toggle('hidden', !currentPerms.includes('audit_verify'));
+    async function fetchPublicData(query = '') {
+      const url = `${API_URL}?action=get_public_data&query=${encodeURIComponent(query)}`;
+      const res = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow'
+      });
+      const text = await res.text();
+      const json = JSON.parse(text);
+      if (!json.ok) throw new Error(json.error || 'Failed to load public data.');
+      return json.data;
     }
 
-    async function loadActivities() {
+    async function postApi(action, payload = {}, pin = '') {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        body: JSON.stringify({ action, payload, pin })
+      });
+      const text = await res.text();
+      const json = JSON.parse(text);
+      if (!json.ok) throw new Error(json.error || 'Request failed.');
+      return json.data;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderActivities(activities) {
+      const el = document.getElementById('activitiesList');
+      if (!Array.isArray(activities) || activities.length === 0) {
+        el.innerHTML = '<div class="muted">No incoming activities posted yet.</div>';
+        return;
+      }
+
+      el.innerHTML = activities.map(act => `
+        <div class="activity-item">
+          <strong>${escapeHtml(act.title || 'Untitled Activity')}</strong>
+          <div class="muted">
+            ${escapeHtml(act.date || '')}
+            ${act.venue ? ' • ' + escapeHtml(act.venue) : ''}
+            ${act.scope ? ' • ' + escapeHtml(act.scope) : ''}
+            ${act.status ? ' • ' + escapeHtml(act.status) : ''}
+          </div>
+          ${act.notes ? `<div style="margin-top:6px;">${escapeHtml(act.notes)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderDuesResult(data, query) {
+      const el = document.getElementById('duesResult');
+      if (!query) {
+        el.innerHTML = '';
+        return;
+      }
+
+      if (!data.member) {
+        el.innerHTML = `<div class="muted">No member found matching "<strong>${escapeHtml(query)}</strong>".</div>`;
+        return;
+      }
+
+      const m = data.member;
+      const duesRows = Array.isArray(data.dues) ? data.dues : [];
+
+      const duesHtml = duesRows.length
+        ? `<table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Ref No.</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${duesRows.map(d => `
+                <tr>
+                  <td>${escapeHtml(d.period)}</td>
+                  <td>${escapeHtml(d.amount)}</td>
+                  <td>${escapeHtml(d.status)}</td>
+                  <td>${escapeHtml(d.ref_no)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>`
+        : '<div class="muted" style="margin-top:8px;">No payment records found.</div>';
+
+      el.innerHTML = `
+        <div class="activity-item">
+          <strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.id)})
+          <div class="muted">
+            Unit: ${escapeHtml(m.unit || '-')} • Status: ${escapeHtml(m.status || '-')} • Balance: ${escapeHtml(m.dues_balance ?? 0)}
+          </div>
+        </div>
+        ${duesHtml}
+      `;
+    }
+
+    async function loadInitialPublicData() {
+      const activitiesEl = document.getElementById('activitiesList');
       try {
-        const data = await callApi('get_public_data', {});
-        const acts = data.activities || [];
-        if (!acts.length) {
-          document.getElementById('activitiesList').textContent = 'No incoming activities posted yet.';
+        const data = await fetchPublicData('');
+        renderActivities(data.activities || []);
+      } catch (err) {
+        activitiesEl.innerHTML = `<div class="err">${escapeHtml(err.message || 'Failed to fetch')}</div>`;
+      }
+    }
+
+    document.getElementById('duesForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const query = document.getElementById('duesQuery').value.trim();
+      const el = document.getElementById('duesResult');
+      el.innerHTML = '<div class="muted">Checking...</div>';
+      try {
+        const data = await fetchPublicData(query);
+        renderDuesResult(data, query);
+      } catch (err) {
+        el.innerHTML = `<div class="err">${escapeHtml(err.message || 'Failed to fetch')}</div>`;
+      }
+    });
+
+    document.getElementById('openLoginBtn').addEventListener('click', () => {
+      document.getElementById('loginCard').classList.remove('hidden');
+      document.getElementById('officerPinInput').focus();
+    });
+
+    document.getElementById('cancelLoginBtn').addEventListener('click', () => {
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('loginMsg').textContent = '';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('officerPinInput').value.trim();
+      const msg = document.getElementById('loginMsg');
+      msg.className = 'muted';
+      msg.textContent = 'Verifying PIN...';
+
+      try {
+        const auth = await postApi('login_officer', {}, pin);
+        officerPin = pin;
+        officerRole = auth.role || 'OFFICER';
+        document.getElementById('officerBadge').textContent = `Role: ${officerRole}`;
+        document.getElementById('loginCard').classList.add('hidden');
+        document.getElementById('officerPanel').classList.remove('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('officerPinInput').value = '';
+        msg.textContent = '';
+      } catch (err) {
+        msg.className = 'err';
+        msg.textContent = err.message;
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      officerPin = '';
+      officerRole = 'VIEWER';
+      document.getElementById('officerBadge').textContent = 'Viewer Mode';
+      document.getElementById('officerPanel').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('membersTableWrap').innerHTML = '';
+    });
+
+    document.getElementById('loadMembersBtn').addEventListener('click', async () => {
+      const wrap = document.getElementById('membersTableWrap');
+      wrap.innerHTML = '<div class="muted">Loading members...</div>';
+      try {
+        const res = await postApi('get_members_directory', {}, officerPin);
+        const members = res.members || [];
+        if (!members.length) {
+          wrap.innerHTML = '<div class="muted">No members found.</div>';
           return;
         }
-        const rows = acts.map(a => `<tr><td>${escapeHtml(a.date)}</td><td>${escapeHtml(a.title)}</td><td>${escapeHtml(a.scope)}</td><td>${escapeHtml(a.venue)}</td><td>${escapeHtml(a.status)}</td></tr>`).join('');
-        document.getElementById('activitiesList').innerHTML = `<table><thead><tr><th>Date</th><th>Activity</th><th>Scope</th><th>Venue</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`;
-      } catch (e) {
-        document.getElementById('activitiesList').innerHTML = `<span class="err">${escapeHtml(e.message)}</span>`;
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Unit</th><th>Contact</th><th>Status</th><th>Balance</th></tr>
+            </thead>
+            <tbody>
+              ${members.map(m => `
+                <tr>
+                  <td>${escapeHtml(m.id)}</td>
+                  <td>${escapeHtml(m.name)}</td>
+                  <td>${escapeHtml(m.unit)}</td>
+                  <td>${escapeHtml(m.contact)}</td>
+                  <td>${escapeHtml(m.status)}</td>
+                  <td>${escapeHtml(m.dues_balance)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        wrap.innerHTML = `<div class="err">${escapeHtml(err.message)}</div>`;
       }
+    });
+
+    async function bindForm(formId, actionName) {
+      const form = document.getElementById(formId);
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = form.querySelector('.msg');
+        const payload = Object.fromEntries(new FormData(form).entries());
+        msg.className = 'msg muted';
+        msg.textContent = 'Saving...';
+        try {
+          await postApi(actionName, payload, officerPin);
+          msg.className = 'msg ok';
+          msg.textContent = 'Saved successfully.';
+          form.reset();
+          if (actionName === 'save_activity') {
+            loadInitialPublicData();
+          }
+        } catch (err) {
+          msg.className = 'msg err';
+          msg.textContent = err.message;
+        }
+      });
     }
 
-    async function loadMembers() {
-      try {
-        const data = await callApi('get_members_directory', {}, currentPin);
-        const list = data.members || [];
-        const rows = list.map(m => `<tr><td>${escapeHtml(m.id)}</td><td>${escapeHtml(m.name)}</td><td>${escapeHtml(m.unit)}</td><td>${escapeHtml(m.status)}</td><td>${escapeHtml(m.dues_balance)}</td></tr>`).join('');
-        document.getElementById('membersTableWrap').innerHTML = `<table><thead><tr><th>ID</th><th>Name</th><th>Unit</th><th>Status</th><th>Balance</th></tr></thead><tbody>${rows}</tbody></table>`;
-      } catch (e) {
-        document.getElementById('membersTableWrap').innerHTML = `<span class="err">${escapeHtml(e.message)}</span>`;
-      }
-    }
+    bindForm('saveMemberForm', 'save_member');
+    bindForm('savePaymentForm', 'save_payment');
+    bindForm('saveActivityForm', 'save_activity');
 
-    function escapeHtml(v) {
-      return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-
-    document.getElementById('openLoginBtn').onclick = () => document.getElementById('loginBox').classList.toggle('hidden');
-    document.getElementById('logoutBtn').onclick = () => {
-      currentPin = ''; currentRole = 'VIEWER'; currentPerms = ['view_dues_lookup', 'view_activities'];
-      applyRoleUI();
-    };
-
-    document.getElementById('loginSubmitBtn').onclick = async () => {
-      const pin = document.getElementById('pinInput').value.trim();
-      const msg = document.getElementById('loginMsg');
-      try {
-        const data = await callApi('login_officer', {}, pin);
-        currentPin = pin;
-        currentRole = data.role;
-        currentPerms = data.permissions || [];
-        document.getElementById('pinInput').value = '';
-        document.getElementById('loginBox').classList.add('hidden');
-        msg.textContent = '';
-        applyRoleUI();
-        if (currentPerms.includes('view_members_directory')) loadMembers();
-      } catch (e) {
-        msg.innerHTML = `<span class="err">${escapeHtml(e.message)}</span>`;
-      }
-    };
-
-    document.getElementById('lookupBtn').onclick = async () => {
-      const query = document.getElementById('lookupInput').value.trim();
-      const box = document.getElementById('lookupResult');
-      if (!query) { box.textContent = 'Please enter a Member ID or exact full name.'; return; }
-      try {
-        const data = await callApi('get_public_data', { query });
-        if (!data.member) { box.textContent = 'No matching member record found.'; return; }
-        const duesRows = (data.dues || []).map(d => `<tr><td>${escapeHtml(d.period)}</td><td>${escapeHtml(d.amount)}</td><td>${escapeHtml(d.status)}</td><td>${escapeHtml(d.ref_no)}</td></tr>`).join('');
-        box.innerHTML = `<div><strong>${escapeHtml(data.member.name)}</strong> (${escapeHtml(data.member.id)} • ${escapeHtml(data.member.unit)}) — Balance: <strong>${escapeHtml(data.member.dues_balance)}</strong></div>
-          ${duesRows ? `<table><thead><tr><th>Period</th><th>Amount</th><th>Status</th><th>Ref #</th></tr></thead><tbody>${duesRows}</tbody></table>` : '<div class="msg">No payment logs yet.</div>'}`;
-      } catch (e) {
-        box.innerHTML = `<span class="err">${escapeHtml(e.message)}</span>`;
-      }
-    };
-
-    document.getElementById('refreshMembersBtn').onclick = loadMembers;
-
-    document.getElementById('saveMemberBtn').onclick = async () => {
-      const actionMsg = document.getElementById('actionMsg');
-      try {
-        const res = await callApi('save_member', {
-          id: document.getElementById('mId').value.trim(),
-          name: document.getElementById('mName').value.trim(),
-          unit: document.getElementById('mUnit').value.trim(),
-          contact: document.getElementById('mContact').value.trim()
-        }, currentPin);
-        actionMsg.textContent = `Saved member ${res.id} (${res.by}).`;
-        loadMembers();
-      } catch (e) { actionMsg.innerHTML = `<span class="err">${escapeHtml(e.message)}</span>`; }
-    };
-
-    document.getElementById('savePaymentBtn').onclick = async () => {
-      const actionMsg = document.getElementById('actionMsg');
-      try {
-        const res = await callApi('save_payment', {
-          member_id: document.getElementById('pMemberId').value.trim(),
-          period: document.getElementById('pPeriod').value.trim(),
-          amount: Number(document.getElementById('pAmount').value),
-          ref_no: document.getElementById('pRef').value.trim()
-        }, currentPin);
-        actionMsg.textContent = `Recorded payment ${res.txId} (${res.by}).`;
-      } catch (e) { actionMsg.innerHTML = `<span class="err">${escapeHtml(e.message)}</span>`; }
-    };
-
-    document.getElementById('saveActivityBtn').onclick = async () => {
-      const actionMsg = document.getElementById('actionMsg');
-      try {
-        const res = await callApi('save_activity', {
-          title: document.getElementById('aTitle').value.trim(),
-          date: document.getElementById('aDate').value,
-          venue: document.getElementById('aVenue').value.trim(),
-          scope: document.getElementById('aScope').value,
-          approve_only: currentRole === 'PRESIDENT'
-        }, currentPin);
-        actionMsg.textContent = `Saved activity ${res.id} (${res.by}).`;
-        loadActivities();
-      } catch (e) { actionMsg.innerHTML = `<span class="err">${escapeHtml(e.message)}</span>`; }
-    };
-
-    document.getElementById('saveAuditBtn').onclick = async () => {
-      const actionMsg = document.getElementById('actionMsg');
-      try {
-        const res = await callApi('audit_verify', {
-          target_id: document.getElementById('auTarget').value.trim(),
-          status: document.getElementById('auStatus').value,
-          note: document.getElementById('auNote').value.trim()
-        }, currentPin);
-        actionMsg.textContent = `Audit logged for ${res.target_id}: ${res.status} (${res.by}).`;
-      } catch (e) { actionMsg.innerHTML = `<span class="err">${escapeHtml(e.message)}</span>`; }
-    };
-
-    applyRoleUI();
-    loadActivities();
+    loadInitialPublicData();
   </script>
 </body>
 </html>
