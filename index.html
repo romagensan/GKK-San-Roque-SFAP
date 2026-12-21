@@ -14,12 +14,9 @@
       --border: #2e2e2e;
       --accent: #dc2626;
       --accent-hover: #b91c1c;
-      --ok: #22c55e;
       --err: #f87171;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -27,86 +24,39 @@
       color: var(--text);
       line-height: 1.5;
     }
-
     header {
       background: #0b0b0b;
       border-bottom: 1px solid var(--border);
       padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
       font-weight: 700;
       font-size: 18px;
-      letter-spacing: 0.3px;
     }
-
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
     .container {
-      max-width: 1040px;
+      max-width: 960px;
       margin: 24px auto;
       padding: 0 16px 40px;
       display: grid;
       gap: 18px;
     }
-
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 18px;
     }
-
-    h2, h3 {
-      margin: 0 0 12px;
-      font-size: 17px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .err {
-      color: var(--err);
-      font-size: 14px;
-    }
-
-    .ok {
-      color: var(--ok);
-      font-size: 14px;
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    input, select, textarea {
+    h2 { margin: 0 0 12px; font-size: 17px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .err { color: var(--err); font-size: 14px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input {
+      flex: 1 1 240px;
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 7px;
       padding: 10px 12px;
       font-size: 14px;
-      width: 100%;
     }
-
-    .row input, .row select {
-      flex: 1 1 220px;
-    }
-
     button {
       background: var(--accent);
       color: #fff;
@@ -116,68 +66,33 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
-
     button:hover { background: var(--accent-hover); }
-    button.secondary {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-    }
-    button.secondary:hover { background: #2a2a2a; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .activity-item {
+    .item {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
       margin-bottom: 10px;
     }
-
     table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
       font-size: 13px;
     }
-
     th, td {
       border: 1px solid var(--border);
       padding: 8px 10px;
       text-align: left;
     }
-
     th { background: var(--panel-2); }
-
-    .hidden { display: none; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      background: #262626;
-      border: 1px solid var(--border);
-    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">GKK San Roque • SFAP</div>
-    <div class="nav-actions">
-      <span id="officerBadge" class="badge">Viewer Mode</span>
-      <button id="openLoginBtn" class="secondary" type="button">Officer Login</button>
-      <button id="logoutBtn" class="secondary hidden" type="button">Logout</button>
-    </div>
-  </header>
+  <header>GKK San Roque • SFAP</header>
 
   <main class="container">
-    <!-- Dues Lookup -->
     <section class="card">
       <h2>My Monthly Dues Lookup (Exact Member ID or Full Name)</h2>
       <form id="duesForm" class="row">
@@ -190,187 +105,70 @@
       <div id="duesResult" style="margin-top:14px;"></div>
     </section>
 
-    <!-- Incoming Activities -->
     <section class="card">
       <h2>Incoming GKK &amp; Parish Activities</h2>
       <div id="activitiesList" class="muted">Loading activities...</div>
-    </section>
-
-    <!-- Officer Login Box -->
-    <section id="loginCard" class="card hidden">
-      <h3>Officer PIN Login</h3>
-      <form id="loginForm" class="row">
-        <input id="officerPinInput" type="password" placeholder="Enter Officer PIN" required />
-        <button type="submit">Login</button>
-        <button id="cancelLoginBtn" class="secondary" type="button">Cancel</button>
-      </form>
-      <div id="loginMsg" style="margin-top:8px;"></div>
-    </section>
-
-    <!-- Officer Panel -->
-    <section id="officerPanel" class="card hidden">
-      <h3>Officer Workspace</h3>
-      <div class="row" style="margin-bottom:14px;">
-        <button id="loadMembersBtn" class="secondary" type="button">Load Members Directory</button>
-      </div>
-      <div id="membersTableWrap"></div>
-
-      <div class="grid-2" style="margin-top:18px;">
-        <form id="saveMemberForm" class="card" style="background:#141414;">
-          <h3>Add / Save Member</h3>
-          <input name="id" placeholder="Member ID (e.g. MBR-002)" required style="margin-bottom:8px;" />
-          <input name="name" placeholder="Full Name" required style="margin-bottom:8px;" />
-          <input name="unit" placeholder="GKK Unit / Zone" style="margin-bottom:8px;" />
-          <input name="contact" placeholder="Contact No." style="margin-bottom:8px;" />
-          <input name="status" placeholder="Status (Active)" value="Active" style="margin-bottom:8px;" />
-          <button type="submit">Save Member</button>
-          <div class="msg" style="margin-top:8px;"></div>
-        </form>
-
-        <form id="savePaymentForm" class="card" style="background:#141414;">
-          <h3>Record Payment</h3>
-          <input name="member_id" placeholder="Member ID" required style="margin-bottom:8px;" />
-          <input name="period" placeholder="Period (e.g. 2026-12)" required style="margin-bottom:8px;" />
-          <input name="amount" type="number" step="0.01" placeholder="Amount" required style="margin-bottom:8px;" />
-          <input name="ref_no" placeholder="Reference No." style="margin-bottom:8px;" />
-          <button type="submit">Save Payment</button>
-          <div class="msg" style="margin-top:8px;"></div>
-        </form>
-      </div>
-
-      <form id="saveActivityForm" class="card" style="background:#141414; margin-top:14px;">
-        <h3>Post / Save Activity</h3>
-        <div class="row" style="margin-bottom:8px;">
-          <input name="title" placeholder="Activity Title" required />
-          <input name="date" placeholder="Date (e.g. 2026-12-28)" required />
-          <input name="venue" placeholder="Venue" />
-        </div>
-        <div class="row" style="margin-bottom:8px;">
-          <input name="scope" placeholder="Scope (GKK / Parish)" value="GKK" />
-          <input name="status" placeholder="Status (Scheduled)" value="Scheduled" />
-        </div>
-        <textarea name="notes" rows="2" placeholder="Notes..." style="margin-bottom:8px;"></textarea>
-        <button type="submit">Save Activity</button>
-        <div class="msg" style="margin-top:8px;"></div>
-      </form>
     </section>
   </main>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxj6Dmg8sQvWa-jio5waEk5WGWW0lcX7T9K-5rR8B-OYsUwjRl1pSIx26B8mnihqR7k/exec';
 
-    let officerPin = '';
-    let officerRole = 'VIEWER';
-
-   
-async function fetchPublicData(query = '') {
-  return new Promise((resolve, reject) => {
-    const callbackName = 'gkkCallback_' + Date.now();
-
-    const script = document.createElement('script');
-
-    const url = new URL(API_URL);
-    url.searchParams.set('action', 'get_public_data');
-    url.searchParams.set('query', query);
-    url.searchParams.set('callback', callbackName);
-
-    window[callbackName] = function(json) {
-      delete window[callbackName];
-      script.remove();
-
-      if (!json.ok) {
-        reject(new Error(json.error || 'Failed to load public data.'));
-        return;
-      }
-
-      resolve(json.data);
-    };
-
-    script.onerror = function() {
-      delete window[callbackName];
-      script.remove();
-      reject(new Error('Failed to connect to GKK API.'));
-    };
-
-    script.src = url.toString();
-    document.head.appendChild(script);
-  });
-}
-
-
-    async function postApi(action, payload = {}, pin = '') {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        body: JSON.stringify({ action, payload, pin })
-      });
-      const text = await res.text();
-      const json = JSON.parse(text);
-      if (!json.ok) throw new Error(json.error || 'Request failed.');
-      return json.data;
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
+    function esc(s) {
+      return String(s ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    function renderActivities(activities) {
+    async function loadPublic(query = '') {
+      const url = `${API_URL}?query=${encodeURIComponent(query)}`;
+      const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Failed to load data.');
+      return data.data;
+    }
+
+    function renderActivities(list) {
       const el = document.getElementById('activitiesList');
-      if (!Array.isArray(activities) || activities.length === 0) {
+      if (!Array.isArray(list) || !list.length) {
         el.innerHTML = '<div class="muted">No incoming activities posted yet.</div>';
         return;
       }
-
-      el.innerHTML = activities.map(act => `
-        <div class="activity-item">
-          <strong>${escapeHtml(act.title || 'Untitled Activity')}</strong>
+      el.innerHTML = list.map(a => `
+        <div class="item">
+          <strong>${esc(a.title || 'Untitled Activity')}</strong>
           <div class="muted">
-            ${escapeHtml(act.date || '')}
-            ${act.venue ? ' • ' + escapeHtml(act.venue) : ''}
-            ${act.scope ? ' • ' + escapeHtml(act.scope) : ''}
-            ${act.status ? ' • ' + escapeHtml(act.status) : ''}
+            ${esc(a.date || '')}
+            ${a.venue ? ' • ' + esc(a.venue) : ''}
+            ${a.scope ? ' • ' + esc(a.scope) : ''}
+            ${a.status ? ' • ' + esc(a.status) : ''}
           </div>
-          ${act.notes ? `<div style="margin-top:6px;">${escapeHtml(act.notes)}</div>` : ''}
+          ${a.notes ? `<div style="margin-top:6px;">${esc(a.notes)}</div>` : ''}
         </div>
       `).join('');
     }
 
-    function renderDuesResult(data, query) {
+    function renderDues(data, query) {
       const el = document.getElementById('duesResult');
-      if (!query) {
-        el.innerHTML = '';
-        return;
-      }
-
+      if (!query) { el.innerHTML = ''; return; }
       if (!data.member) {
-        el.innerHTML = `<div class="muted">No member found matching "<strong>${escapeHtml(query)}</strong>".</div>`;
+        el.innerHTML = `<div class="muted">No member found matching "<strong>${esc(query)}</strong>".</div>`;
         return;
       }
-
       const m = data.member;
-      const duesRows = Array.isArray(data.dues) ? data.dues : [];
-
-      const duesHtml = duesRows.length
+      const dues = Array.isArray(data.dues) ? data.dues : [];
+      const table = dues.length
         ? `<table>
-            <thead>
-              <tr>
-                <th>Period</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Ref No.</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Period</th><th>Amount</th><th>Status</th><th>Ref No.</th></tr></thead>
             <tbody>
-              ${duesRows.map(d => `
+              ${dues.map(d => `
                 <tr>
-                  <td>${escapeHtml(d.period)}</td>
-                  <td>${escapeHtml(d.amount)}</td>
-                  <td>${escapeHtml(d.status)}</td>
-                  <td>${escapeHtml(d.ref_no)}</td>
+                  <td>${esc(d.period)}</td>
+                  <td>${esc(d.amount)}</td>
+                  <td>${esc(d.status)}</td>
+                  <td>${esc(d.ref_no)}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -378,143 +176,38 @@ async function fetchPublicData(query = '') {
         : '<div class="muted" style="margin-top:8px;">No payment records found.</div>';
 
       el.innerHTML = `
-        <div class="activity-item">
-          <strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.id)})
+        <div class="item">
+          <strong>${esc(m.name)}</strong> (${esc(m.id)})
           <div class="muted">
-            Unit: ${escapeHtml(m.unit || '-')} • Status: ${escapeHtml(m.status || '-')} • Balance: ${escapeHtml(m.dues_balance ?? 0)}
+            Unit: ${esc(m.unit || '-')} • Status: ${esc(m.status || '-')} • Balance: ${esc(m.dues_balance ?? 0)}
           </div>
         </div>
-        ${duesHtml}
+        ${table}
       `;
-    }
-
-    async function loadInitialPublicData() {
-      const activitiesEl = document.getElementById('activitiesList');
-      try {
-        const data = await fetchPublicData('');
-        renderActivities(data.activities || []);
-      } catch (err) {
-        activitiesEl.innerHTML = `<div class="err">${escapeHtml(err.message || 'Failed to fetch')}</div>`;
-      }
     }
 
     document.getElementById('duesForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const query = document.getElementById('duesQuery').value.trim();
+      const q = document.getElementById('duesQuery').value.trim();
       const el = document.getElementById('duesResult');
       el.innerHTML = '<div class="muted">Checking...</div>';
       try {
-        const data = await fetchPublicData(query);
-        renderDuesResult(data, query);
+        const data = await loadPublic(q);
+        renderDues(data, q);
       } catch (err) {
-        el.innerHTML = `<div class="err">${escapeHtml(err.message || 'Failed to fetch')}</div>`;
+        el.innerHTML = `<div class="err">${esc(err.message)}</div>`;
       }
     });
 
-    document.getElementById('openLoginBtn').addEventListener('click', () => {
-      document.getElementById('loginCard').classList.remove('hidden');
-      document.getElementById('officerPinInput').focus();
-    });
-
-    document.getElementById('cancelLoginBtn').addEventListener('click', () => {
-      document.getElementById('loginCard').classList.add('hidden');
-      document.getElementById('loginMsg').textContent = '';
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pin = document.getElementById('officerPinInput').value.trim();
-      const msg = document.getElementById('loginMsg');
-      msg.className = 'muted';
-      msg.textContent = 'Verifying PIN...';
-
+    (async () => {
+      const el = document.getElementById('activitiesList');
       try {
-        const auth = await postApi('login_officer', {}, pin);
-        officerPin = pin;
-        officerRole = auth.role || 'OFFICER';
-        document.getElementById('officerBadge').textContent = `Role: ${officerRole}`;
-        document.getElementById('loginCard').classList.add('hidden');
-        document.getElementById('officerPanel').classList.remove('hidden');
-        document.getElementById('logoutBtn').classList.remove('hidden');
-        document.getElementById('officerPinInput').value = '';
-        msg.textContent = '';
+        const data = await loadPublic('');
+        renderActivities(data.activities || []);
       } catch (err) {
-        msg.className = 'err';
-        msg.textContent = err.message;
+        el.innerHTML = `<div class="err">Failed to connect to GKK API.</div>`;
       }
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      officerPin = '';
-      officerRole = 'VIEWER';
-      document.getElementById('officerBadge').textContent = 'Viewer Mode';
-      document.getElementById('officerPanel').classList.add('hidden');
-      document.getElementById('logoutBtn').classList.add('hidden');
-      document.getElementById('membersTableWrap').innerHTML = '';
-    });
-
-    document.getElementById('loadMembersBtn').addEventListener('click', async () => {
-      const wrap = document.getElementById('membersTableWrap');
-      wrap.innerHTML = '<div class="muted">Loading members...</div>';
-      try {
-        const res = await postApi('get_members_directory', {}, officerPin);
-        const members = res.members || [];
-        if (!members.length) {
-          wrap.innerHTML = '<div class="muted">No members found.</div>';
-          return;
-        }
-        wrap.innerHTML = `
-          <table>
-            <thead>
-              <tr><th>ID</th><th>Name</th><th>Unit</th><th>Contact</th><th>Status</th><th>Balance</th></tr>
-            </thead>
-            <tbody>
-              ${members.map(m => `
-                <tr>
-                  <td>${escapeHtml(m.id)}</td>
-                  <td>${escapeHtml(m.name)}</td>
-                  <td>${escapeHtml(m.unit)}</td>
-                  <td>${escapeHtml(m.contact)}</td>
-                  <td>${escapeHtml(m.status)}</td>
-                  <td>${escapeHtml(m.dues_balance)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        `;
-      } catch (err) {
-        wrap.innerHTML = `<div class="err">${escapeHtml(err.message)}</div>`;
-      }
-    });
-
-    async function bindForm(formId, actionName) {
-      const form = document.getElementById(formId);
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const msg = form.querySelector('.msg');
-        const payload = Object.fromEntries(new FormData(form).entries());
-        msg.className = 'msg muted';
-        msg.textContent = 'Saving...';
-        try {
-          await postApi(actionName, payload, officerPin);
-          msg.className = 'msg ok';
-          msg.textContent = 'Saved successfully.';
-          form.reset();
-          if (actionName === 'save_activity') {
-            loadInitialPublicData();
-          }
-        } catch (err) {
-          msg.className = 'msg err';
-          msg.textContent = err.message;
-        }
-      });
-    }
-
-    bindForm('saveMemberForm', 'save_member');
-    bindForm('savePaymentForm', 'save_payment');
-    bindForm('saveActivityForm', 'save_activity');
-
-    loadInitialPublicData();
+    })();
   </script>
 </body>
 </html>
