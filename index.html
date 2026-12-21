@@ -262,17 +262,41 @@
     let officerPin = '';
     let officerRole = 'VIEWER';
 
-    async function fetchPublicData(query = '') {
-      const url = `${API_URL}?action=get_public_data&query=${encodeURIComponent(query)}`;
-      const res = await fetch(url, {
-        method: 'GET',
-        redirect: 'follow'
-      });
-      const text = await res.text();
-      const json = JSON.parse(text);
-      if (!json.ok) throw new Error(json.error || 'Failed to load public data.');
-      return json.data;
-    }
+   
+async function fetchPublicData(query = '') {
+  return new Promise((resolve, reject) => {
+    const callbackName = 'gkkCallback_' + Date.now();
+
+    const script = document.createElement('script');
+
+    const url = new URL(API_URL);
+    url.searchParams.set('action', 'get_public_data');
+    url.searchParams.set('query', query);
+    url.searchParams.set('callback', callbackName);
+
+    window[callbackName] = function(json) {
+      delete window[callbackName];
+      script.remove();
+
+      if (!json.ok) {
+        reject(new Error(json.error || 'Failed to load public data.'));
+        return;
+      }
+
+      resolve(json.data);
+    };
+
+    script.onerror = function() {
+      delete window[callbackName];
+      script.remove();
+      reject(new Error('Failed to connect to GKK API.'));
+    };
+
+    script.src = url.toString();
+    document.head.appendChild(script);
+  });
+}
+
 
     async function postApi(action, payload = {}, pin = '') {
       const res = await fetch(API_URL, {
